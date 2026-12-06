@@ -1,7 +1,11 @@
-# Technical report
+# Sensor-Observable Grasp Readiness in Staged Reinforcement Learning for a reBot Manipulator
 
-[Download the manuscript (PDF)](report_en.pdf) · [Read online](report_en.md) · [LaTeX source](report_en.tex)
+Jeong Hwan Lee · 6 December 2026
 
-The 6 December 2026 English manuscript has 2 pages of main text, figures and tables, followed by one page of references. The individual citations link to primary research and the original experiment records.
+[Download the English paper (PDF)](report_en.pdf) · [Read online](report_en.md) · [LaTeX source](report_en.tex)
+
+8 pages of main text, including 4 figures and 5 tables, followed by one page of references. The references link directly to the research literature and archived experiment records.
+
+[Reproduce the quantitative comparisons](reproduce_tables.py) with Python 3 from a full checkout. Run `python3 report/reproduce_tables.py` from the repository root.
 
 [Project overview](../README.md)

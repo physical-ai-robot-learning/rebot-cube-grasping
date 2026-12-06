@@ -1,6 +1,6 @@
 # Can a reBot arm tell when a cube is within grasp?
 
-I trained a search policy and a Cartesian approach policy for a single reBot B601-DM in Isaac Lab. Across a 400-position grid, the arm brought its jaws within 7 cm of the cube in **292 episodes**, but the trigger based on wrist-image alignment, cube size and jaw height fired in **zero**. This experiment isolates a practical problem in learned grasping. The arm can get close without reaching a pose from which its own sensors tell it to close. [Technical report (PDF)](report/report_en.pdf) · [Per-episode records](results/project2/reeval/)
+I trained a search policy and a Cartesian approach policy for a single reBot B601-DM in Isaac Lab. Across a 400-position grid, the arm brought its jaws within 7 cm of the cube in **292 episodes**, but the trigger based on wrist-image alignment, cube size and jaw height fired in **zero**. This experiment isolates a practical problem in learned grasping. The arm can get close without reaching a pose from which its own sensors tell it to close. [Paper on sensor-observable grasp readiness (PDF)](report/report_en.pdf) · [Per-episode records](results/project2/reeval/)
 
 ![Front and wrist views from selected reBot approaches to a cube in simulation](media/project2/hero_s4_rollouts_e3712k_2026-11-02.gif)
 
