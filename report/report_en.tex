@@ -1,0 +1,61 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm,top=19mm,bottom=20mm]{geometry}
+\usepackage{fontspec,graphicx,amsmath,amssymb,multicol,booktabs,tabularx,array,xcolor,hyperref}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+\hypersetup{colorlinks=true,urlcolor={blue!45!black},linkcolor=black,pdfauthor={Jeong Hwan Lee}}
+\setlength{\columnsep}{6.5mm}\setlength{\parindent}{1em}\setlength{\parskip}{1.5pt}\setlength{\emergencystretch}{2em}
+\makeatletter\renewcommand\section{\@startsection{section}{1}{0pt}{2.5ex plus .4ex minus .2ex}{.8ex}{\normalfont\large\bfseries}}\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{1.8ex}{.45ex}{\normalfont\normalsize\bfseries}}\makeatother
+\begin{document}\begin{center}{\small Technical Report\par}\vspace{5pt}{\LARGE\bfseries Sensor-Observable Grasp Readiness in Staged Reinforcement Learning for a reBot Manipulator\par}\vspace{6pt}{\large Jeong Hwan Lee\par}\vspace{2pt}{\small 6 December 2026\par}\end{center}
+\begin{quote}\small\noindent\textbf{Abstract.} A geometric proximity measure can overstate progress toward a grasp when the robot must infer readiness from its own sensors. This study evaluates a two-stage search and approach policy for a reBot B601-DM in Isaac Lab. On a 400-position grid, search handed over in 394 episodes and the jaw mouth came within 7 cm of the cube in 292. A trigger using wrist-image centering, apparent cube area and jaw height fired in zero episodes. An additional 86 episodes allowed grasp and lift to proceed after this trigger, but none entered the grasp stage. A separate perception and inverse-kinematics controller produced an operator-observed lift on hardware. The experiments locate the observed failure at the transition into grasping and limit what can be inferred about the subsequent controller.\par\smallskip\noindent\textit{Keywords.} Robotic grasping · reinforcement learning · observability · sim-to-real evaluation\end{quote}
+\begin{center}\includegraphics[width=.89\linewidth,height=28mm,keepaspectratio]{figures/observations.jpg}\end{center}\vspace{-4pt}
+{\small\noindent\textbf{Fig. 1.} Selected S4 simulation frames with front and wrist detections. The displayed approach episodes terminate on a simulator distance criterion. A physical grasp is outside the scope of these recordings. [1]\par}
+\begin{multicols}{2}\raggedcolumns
+\section{Introduction}
+A robot can move its end effector into the vicinity of a target while leaving the jaws unaligned or the cube poorly resolved in the wrist view. The distinction is important when a learned approach is followed by a programmed grasp sequence. If the trigger for that transition never fires, a nominal end-to-end lift score confounds two components: reaching a graspable state and lifting from it.
+
+This study compares two operational definitions of readiness on the same staged controller. The first uses the simulator's true cube position. The second uses measurements available to the physical robot. A third evaluation changes episode termination to determine whether the readiness failure persists when the controller receives additional time. [2, 3, 4]
+
+\section{Related work}
+Soft actor-critic learns off-policy continuous control through an entropy-regularized objective. Distributional reinforcement learning models a distribution over returns with categorical support. The approach policy in this case combines a distributional critic with SAC. The experiment concerns how different evaluation criteria characterize the resulting behavior, without proposing a new optimization algorithm. Isaac Lab supplies the simulation framework. [5, 6, 7, 1]
+
+\section{System and methods}
+A single 4 cm cube is placed on a table in the S4 simulation. Front and wrist detections provide object center, visible area and visibility. Cube yaw, an aiming signal and proprioception complete the observation. The search policy first brings the cube into a centered wrist view. A separately trained approach policy then predicts Cartesian corrections, converted to joint motion by differential inverse kinematics. The search policy is frozen while training approach. The critic uses 101 categorical atoms. [1]
+
+The privileged termination checks whether the true distance between the cube and the jaw mouth falls below 7 cm for one frame. The deployable trigger requires adequate wrist-image centering, jaw height and projected cube area simultaneously. These definitions differ in sensing and geometry. For example, meeting a distance threshold does not constrain which side of the jaw aperture the cube occupies. [1]
+
+\begin{equation}G_{\mathrm{obs}}=\mathbf{1}\{c\land h\land a\}\end{equation}
+Here c, h and a denote fulfillment of the centering, height and projected-area conditions. The grasp rule can only execute after this conjunction becomes true. The evaluator therefore records handover, privileged reach, sensor trigger and lift separately. [1]
+
+\section{Experimental protocol}
+All three re-evaluations used the same checkpoint pair, deterministic policy actions and simulation seed 0. Protocol A revisits an 86-cell benchmark over 160 episodes. Protocol B covers a 20 by 20 placement grid with one episode per cell. In A and B a privileged reach can terminate the episode. Protocol C enables the grasp/lift rule and removes that distance termination for 86 placements. Privileged reach is unmeasured in C. Published summaries include episode totals and Wilson intervals, and the accompanying CSVs permit an independent recount. [2, 3, 4]
+
+\section{Results}
+\par\smallskip\noindent\begin{minipage}{\linewidth}\small\textbf{Table 1.} Events per episode in the three S4 re-evaluations. A dash denotes an unmeasured quantity. [2, 3, 4]\par\smallskip\setlength{\tabcolsep}{.5pt}\renewcommand{\arraystretch}{1.15}\footnotesize\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}@{}}\toprule
+\textbf{Protocol} & \textbf{Search} & \textbf{Reach} & \textbf{Trigger}\\\midrule
+A · repeated & 159/160 & 141/160 & 0/160\\
+B · grid & 394/400 & 292/400 & 0/400\\
+C · extended & 84/86 & — & 0/86\\
+\bottomrule\end{tabular}\end{minipage}\par\medskip
+Search exceeded 98\% in A and B. The fraction reaching the privileged criterion fell from 88.1\% on the repeated bench to 73.0\% on the larger grid. The sensor trigger remained at zero in each protocol. For B, the reported Wilson 95\% interval for the trigger frequency is 0–0.9\%. The interval describes this benchmark design; repeated cells and a shared deterministic policy limit the interpretation as a sampled deployment population. [2, 3]
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\centering\includegraphics[width=\linewidth]{figures/evaluation.png}\par\raggedright\small\textbf{Fig. 2.} Search handover and privileged reach under the two protocols that measured both events. Fractions use all episodes in each protocol. The sensor trigger had zero events in both. [2, 3]\end{minipage}\par\medskip
+No lift was recorded in C. Because none of its 86 episodes activated the grasp rule, these runs provide no conditional estimate of lift performance after activation. The additional 86 episodes are useful precisely because A and B could stop early on proximity. [4]
+
+\section{Hardware observations and limitations}
+A June camera student and a July residual controller failed in separate physical transfer attempts. Operator notes describe camera appearance and start-pose mismatch for the student and upward movement during intended descent for the residual controller. A separate perception, inverse-kinematics and state-machine controller reached, grasped and lifted a cube following calibration corrections. This observation has no counted trial series or accompanying public video. No physical run of the S4 checkpoint pair was identified. [1]
+
+The conjunction failure does not identify which predicate failed most often. A discriminating follow-up would retain continuous centering error, projected area and jaw height, aligned to the minimum-distance frame for every episode. This would distinguish a narrow image threshold from an approach direction that systematically prevents alignment.
+
+\section{Conclusion}
+The search and approach policies frequently localized the cube and reduced geometric distance. They did not produce the sensor evidence required to initiate a grasp in any of 646 simulated episodes. Stage-specific measurement localizes the failure and prevents attribution of the zero lifts to a controller that was never invoked.
+
+\section*{Data and code availability}\noindent The three evaluation summaries, episode records and simulated rollouts are public. Research access to the implementation can be requested through the repository. [2, 3, 4, 1]\par
+\end{multicols}\clearpage\section*{References}\begin{list}{}{\setlength{\leftmargin}{2.8em}\setlength{\labelwidth}{2.25em}\setlength{\labelsep}{.55em}\setlength{\itemsep}{4pt}\setlength{\parsep}{0pt}}
+\item[{[1]}] \href{https://github.com/physical-ai-robot-learning/rebot-cube-grasping/blob/main/EXPERIMENTS.md}{J. H. Lee, “Staged grasping methods and hardware observations,” project record, 2026.}
+\item[{[2]}] \href{https://github.com/physical-ai-robot-learning/rebot-cube-grasping/blob/main/results/project2/reeval/bench86/summary.json}{J. H. Lee, “Repeated-cell benchmark with per-episode outcomes,” project record, 2026.}
+\item[{[3]}] \href{https://github.com/physical-ai-robot-learning/rebot-cube-grasping/blob/main/results/project2/reeval/grid400/summary.json}{J. H. Lee, “Spatial-grid grasping evaluation,” project record, 2026.}
+\item[{[4]}] \href{https://github.com/physical-ai-robot-learning/rebot-cube-grasping/blob/main/results/project2/reeval/staged_e2e/summary.json}{J. H. Lee, “Extended grasp-enabled simulator evaluation,” project record, 2026.}
+\item[{[5]}] \href{https://proceedings.mlr.press/v80/haarnoja18b.html}{T. Haarnoja, A. Zhou, P. Abbeel and S. Levine, “Soft Actor-Critic: Off-Policy Maximum Entropy Deep Reinforcement Learning with a Stochastic Actor,” ICML, 2018.}
+\item[{[6]}] \href{https://arxiv.org/abs/1707.06887}{M. G. Bellemare, W. Dabney and R. Munos, “A Distributional Perspective on Reinforcement Learning,” ICML, 2017.}
+\item[{[7]}] \href{https://github.com/isaac-sim/IsaacLab}{Isaac Lab contributors, “Isaac Lab,” robot learning simulation framework.}
+\end{list}\end{document}

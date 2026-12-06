@@ -1,7 +1,7 @@
 # Technical report
 
-[English PDF](report_en.pdf) · [English text](report_en.md)
+[Download the manuscript (PDF)](report_en.pdf) · [Read online](report_en.md) · [LaTeX source](report_en.tex)
 
-Rewritten 6 December 2026. Each edition contains 2 pages of research text and figures, followed by one page of references and experimental records. Sources link to the evaluation data, experiment notes and upstream methods.
+The 6 December 2026 English manuscript has 2 pages of main text, figures and tables, followed by one page of references. The individual citations link to primary research and the original experiment records.
 
-[Project overview](../README.md) · [Detailed experimental record](../EXPERIMENTS.md) · [Earlier report edition](https://github.com/physical-ai-robot-learning/rebot-cube-grasping/tree/6f32ab29eab4cabd01bbfd820d5bb86f2aa081cb/report)
+[Project overview](../README.md)
