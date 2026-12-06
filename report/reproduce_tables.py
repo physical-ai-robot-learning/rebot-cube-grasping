@@ -27,6 +27,11 @@ def main():
         print(" geometric reach per episode:", reached / len(rows),
               "per placement:", mean(mean(visits) for visits in by_case.values()),
               "per handover:", reached / handovers)
+        if protocol == "bench86":
+            print("visits per placement, placements, episodes, geometric reaches")
+            for count in sorted({len(visits) for visits in by_case.values()}):
+                cases = [visits for visits in by_case.values() if len(visits) == count]
+                print(count, len(cases), count * len(cases), sum(map(sum, cases)))
     grid = episodes("grid400")
     for coordinate in ("case_x", "case_y"):
         levels = sorted({float(row[coordinate]) for row in grid})

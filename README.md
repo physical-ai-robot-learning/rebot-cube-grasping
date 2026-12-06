@@ -1,20 +1,25 @@
 # Can a reBot arm tell when a cube is within grasp?
 
-I trained a search policy and a Cartesian approach policy for a single reBot B601-DM in Isaac Lab. Across a 400-position grid, the arm brought its jaws within 7 cm of the cube in **292 episodes**, but the trigger based on wrist-image alignment, cube size and jaw height fired in **zero**. This experiment isolates a practical problem in learned grasping. The arm can get close without reaching a pose from which its own sensors tell it to close. [Paper on sensor-observable grasp readiness (PDF)](report/report_en.pdf) · [Per-episode records](results/project2/reeval/)
+Can a robot tell when it is close enough to grasp? I trained separate search and approach policies for a reBot B601-DM in Isaac Lab, then compared two events in the same rollout: a 7 cm approach measured from simulator state and permission to close based on the arm’s observable signals. The two events disagreed on 292 of 400 grid placements. [Sensor-observable grasp readiness (PDF)](report/report_en.pdf) · [Grid episode records](results/project2/reeval/grid400/episodes.csv)
 
 ![Front and wrist views from selected reBot approaches to a cube in simulation](media/project2/hero_s4_rollouts_e3712k_2026-11-02.gif)
 
 Four selected simulated approaches. Each rollout ends when the simulator measures a close approach. The frames show what the front and wrist detectors saw. [Recording details](media/README.md)
+
+<a id="research-progression"></a>
+## The experiment that located the failure
+
+I converted the reBot model for simulation, trained a search controller, froze it, and trained a Cartesian approach controller using detections and proprioception. Across the 400-cell grid, search handed over in 394 episodes. The jaws came within 7 cm in 292, and the image-centering, apparent-area and jaw-height checks jointly authorized closure in zero. [Simulation configurations](docs/simulation_versions.md) · [Stage definitions](results/project2/README.md)
+
+An early stop at 7 cm could have hidden a later grasp. I therefore tested the same checkpoints in a separate 86-case run with the grasp rule enabled and the distance stop disabled. Search handed over in 84 cases, yet closure still never started. That experiment locates the block before the lift rule. [Extended-run results](results/project2/reeval/staged_e2e/summary.json) · [Reproduce the stage counts](report/reproduce_tables.py)
+
+**Physical arm.** I tested earlier camera-student and residual controllers on hardware and documented their failure modes. A separate calibrated perception–IK controller lifted the cube in my recorded observations. Those sessions had no counted series. [Camera transfer experiment](docs/stage_2026-06_teacher_student.md) · [Hardware observations and provenance](EXPERIMENTS.md)
 
 ## Reading guide
 
 [Status at a glance](#status-at-a-glance) · [Method notes](#method-notes) · [Results](#results) · [Limitations (what this repository does NOT show)](#limitations-what-this-repository-does-not-show) · [Overview and history](#overview-and-history)
 
 [Hardware and attribution](#hardware-and-attribution) · [What is in this repository](#what-is-in-this-repository) · [Code availability](#code-availability) · [License and citation](#license-and-citation)
-
-## Research progression
-
-The project began with a privileged-state teacher and camera students. A physical transfer attempt exposed camera preprocessing and starting-pose mismatches. I next tested a residual controller and a separate calibrated perception–IK grasp path on the arm. The later staged simulation benchmark used a frozen search controller and measured exactly where the approach stopped. The physical lift in the notes belongs to the calibrated controller. [Teacher–student stage](docs/stage_2026-06_teacher_student.md) · [Simulation configurations](docs/simulation_versions.md) · [Seeded episode files](results/project2/reeval/)
 
 <a name="1-status-at-a-glance"></a>
 ## Status at a glance
@@ -194,7 +199,7 @@ also exist on the real robot, and what actually works when it meets the hardware
 <a name="3-code-availability"></a>
 ## Code availability
 
-The source code is not published in this repository. It comprises the Isaac Lab environment, the staged C51-SAC
+The [episode analysis script](report/reproduce_tables.py) runs on the public CSVs. The private implementation comprises the Isaac Lab environment, the staged C51-SAC
 trainer (search → approach), the June teacher–student pipeline with its deploy loops, and the evaluation and
 re-evaluation tools. Research access may be considered upon reasonable request (please open an issue in this repository).
 
