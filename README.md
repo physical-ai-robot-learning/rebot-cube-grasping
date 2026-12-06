@@ -1,14 +1,14 @@
 # reBot Cube Grasping: Staged RL in Simulation and Perception–IK Control on Hardware
 
-Picking up a 4 cm cube with a low-cost 6-DoF arm (**reBot B601-DM**). The repository holds three separate results,
-deliberately not merged into one sim-to-real story:
+Can a low-cost arm find a 4 cm cube and decide when its jaws are in position to grasp it? I trained search and approach
+policies in Isaac Lab and evaluated two stopping rules on the same simulated episodes. The arm often came within
+7 cm of the cube as measured from its simulator position. The rule available to the physical arm, based on wrist-image
+alignment, cube size and jaw height, triggered in **0 of 646 episodes** across three seeded evaluation sets.
+[Evaluation protocol and recorded runs](results/project2/README.md)
 
-1. **Staged RL in simulation (main, July–August 2026).** A staged distributional C51-SAC in Isaac Lab whose policy
-   sees only cube *detections* (front and wrist camera), cube yaw and proprioception. Stages: search → approach.
-   Grasp and lift are a parameterised rule. How far it got is measured by logged benches and sweeps (Part 1).
-2. **Moving the RL policies to the hardware failed.** Recorded attempts and their causes are listed (Part 2).
-3. **A perception + inverse-kinematics + state-machine controller worked on the hardware**, according to the
-   author's notes (July 2026). These results are not counted and there is no video (Part 3).
+On the physical reBot B601-DM, the learned controllers failed to transfer. A separate perception, inverse-kinematics
+and state-machine controller reached, grasped and lifted the cube in the operator’s notes. The notes contain no trial
+count or video. [Hardware attempts and controller](#52-part-2--moving-rl-to-the-hardware-failed)
 
 [![License: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/license-PolyForm%20Noncommercial-orange.svg)](LICENSE)
 · [Technical report (PDF)](report/report_en.pdf) · [Claims audit](docs/claims.md) · [Raw logs](results/project2/README.md) · [Provenance](docs/provenance.md)
