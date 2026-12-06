@@ -15,6 +15,8 @@ An early stop at 7 cm could have hidden a later grasp. I therefore tested the sa
 
 **Physical arm.** I tested earlier camera-student and residual controllers on hardware and documented their failure modes. A separate calibrated perception–IK controller lifted the cube in my recorded observations. Those sessions had no counted series. [Camera transfer experiment](docs/stage_2026-06_teacher_student.md) · [Hardware observations and provenance](EXPERIMENTS.md)
 
+I checked whether the grid result could be explained by sampling different x coordinates. At each of the 20 x values, there were more geometric reaches in the five lowest y placements than in the five highest, by two to five reaches. Yaw and wrist initialization also varied. [Public grid rows](results/project2/reeval/grid400/episodes.csv) · [Reproduce the comparison](report/reproduce_tables.py)
+
 ## Reading guide
 
 [Status at a glance](#status-at-a-glance) · [Method notes](#method-notes) · [Results](#results) · [Limitations (what this repository does NOT show)](#limitations-what-this-repository-does-not-show) · [Overview and history](#overview-and-history)
@@ -26,10 +28,10 @@ An early stop at 7 cm could have hidden a later grasp. I therefore tested the sa
 
 | | What | Measured how | Not shown |
 |---|---|---|---|
-| **Works in simulation** | search and the geometric approach of the staged policy | 120 logged benches of 2026-08-02/03 and a seeded re-evaluation of 2026-11-02 with per-episode CSVs ([§5.1](#51-part-1--how-far-staged-rl-got-in-simulation)) | — |
+| **Works in simulation** | search and the geometric approach of the staged policy | 120 logged benches of 2026-08-02/03 and a seeded re-evaluation of 2026-11-02 with per-episode CSVs ([§5.1](#part-1--how-far-staged-rl-got-in-simulation)) | — |
 | **Does not work in simulation** | the **deployable gate**: 0.0 % in all 120 benches and in every re-evaluation run | same | grasp and lift were never exercised: the rule grasp starts only after the deployable gate holds |
-| **RL on the real robot** | **failed** (June camera student; July residual SAC) | the author's notes ([§5.2](#52-part-2--moving-rl-to-the-hardware-failed)) | no RL policy was shown working on hardware |
-| **Perception + IK + state machine on the real robot** | real-robot execution of reach → grasp → lift recorded in the author's notes | notes only ([§5.3](#53-part-3--the-perception--ik--state-machine-path-worked-on-hardware-notes-only)) | no trial counts, no success rate, no video |
+| **RL on the real robot** | **failed** (June camera student; July residual SAC) | the author's notes ([§5.2](#part-2--moving-rl-to-the-hardware-failed)) | no RL policy was shown working on hardware |
+| **Perception + IK + state machine on the real robot** | real-robot execution of reach → grasp → lift recorded in the author's notes | notes only ([§5.3](#part-3--the-perception--ik--state-machine-path-worked-on-hardware-notes-only)) | no trial counts, no success rate, no video |
 
 <a name="4-method-notes"></a>
 ## Method notes

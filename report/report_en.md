@@ -138,6 +138,8 @@ To locate the unconditional deficit in protocol B, the 20 distinct logged y coor
 
 The highest-coordinate band supplied 90 of the 108 episodes that missed privileged reach, even though 99 of its 100 episodes entered approach (Table V). The same aggregation across four x bands gave 70, 75, 81 and 66 reach events. These results motivate investigating commanded approach trajectories in the affected region. They do not identify whether the cause was arm reachability, view orientation, detection geometry or another correlated property of the placements. [13]
 
+The outer y bands differ even when compared at each logged x coordinate. I compared the five lowest and five highest y positions at each of the twenty x values, with five distinct placements per band. At all twenty x values the lower-y band had more geometric reaches, with two to five additional reaches per five placements. This matched-coordinate recount rules out unequal sampling of x as the explanation for the band difference. Cube yaw and wrist initialization can still vary across rows, and each cell has only one observation. [13, 14]
+
 ### Testing the early-termination explanation
 
 The standard benchmark could end while the cube was still visible in the wrist camera. Reaching one frame within 7 cm was sufficient for its geometric endpoint. An approach could plausibly continue to center the cube and increase apparent area after this instant. If so, terminating at the distance event would create an artificial deficit in sensor readiness. I tested that explanation by running the same pair of policies on 86 nominal placements with geometric termination disabled and the grasp rule allowed to execute. [11, 4]
@@ -159,7 +161,7 @@ The two physical learned-controller attempts preceded the S4 checkpoint pair (Ta
 | S4 search + approach | Seeded simulation CSVs and videos | Frequent proximity, no sensor trigger |
 | Perception–IK state machine | Physical operator notes | Cube lifted in observed executions without a counted series |
 
-A separate perception pipeline estimated the cube pose, solved the arm geometry and sequenced reach, grasp and lift. Notes describe a full pick, a recheck of a forward-kinematics height correction, and a later calibration-file loading correction. The earlier residual-control codebase included contributions by a colleague. The repository attributes those files separately from the hardware observations I report here. [14] Those observations establish that this arm and apparatus could lift a cube under that controller. The absent trial count and video prevent measurement of repeatability or comparison with S4. [1]
+A separate perception pipeline estimated the cube pose, solved the arm geometry and sequenced reach, grasp and lift. Notes describe a full pick, a recheck of a forward-kinematics height correction, and a later calibration-file loading correction. The earlier residual-control codebase included contributions by a colleague. The repository attributes those files separately from the hardware observations I report here. [15] Those observations establish that this arm and apparatus could lift a cube under that controller. The absent trial count and video prevent measurement of repeatability or comparison with S4. [1]
 
 The S4 condition failed on every recorded episode, including C after removing proximity termination. A targeted instrumentation change would retain wrist-centering residual, area fraction and jaw height at each candidate grasp, together with the minimum-distance frame. It would distinguish a systematically misaligned trajectory from an otherwise suitable pose rejected by one threshold. Logging the entire sequence also avoids mistaking a one-frame contact with a boundary for a stable grasp configuration. This is an untested follow-up design. [11, 4]
 
@@ -179,7 +181,7 @@ The learned controller often found and approached a cube. Its deployed observati
 
 ## Data and code availability
 
-The article's conditional rates, case weighting and coordinate bands can be recomputed from the public episode files. The project includes videos, protocol definitions and training-bench records. Research access to implementation may be requested through the repository. [12, 13, 4, 11] The accompanying script reproduces the quantitative comparisons from those files. [15]
+The article's conditional rates, case weighting and coordinate bands can be recomputed from the public episode files. The project includes videos, protocol definitions and training-bench records. Research access to implementation may be requested through the repository. [12, 13, 4, 11] The accompanying script reproduces the quantitative comparisons from those files. [14]
 
 ## References
 
@@ -209,6 +211,6 @@ The article's conditional rates, case weighting and coordinate bands can be reco
 
 13. [J. H. Lee, “Per-episode records for all four hundred grid placements,” project record, 2026.](https://github.com/physical-ai-robot-learning/rebot-cube-grasping/blob/main/results/project2/reeval/grid400/episodes.csv)
 
-14. [J. H. Lee, “Authorship and provenance of the reBot code and hardware experiments,” project record, 2026.](https://github.com/physical-ai-robot-learning/rebot-cube-grasping/blob/main/docs/provenance.md)
+14. [J. H. Lee, “Python script reproducing numerical comparisons from the public records,” project record, 2026.](https://github.com/physical-ai-robot-learning/rebot-cube-grasping/blob/main/report/reproduce_tables.py)
 
-15. [J. H. Lee, “Python script reproducing numerical comparisons from the public records,” project record, 2026.](https://github.com/physical-ai-robot-learning/rebot-cube-grasping/blob/main/report/reproduce_tables.py)
+15. [J. H. Lee, “Authorship and provenance of the reBot code and hardware experiments,” project record, 2026.](https://github.com/physical-ai-robot-learning/rebot-cube-grasping/blob/main/docs/provenance.md)

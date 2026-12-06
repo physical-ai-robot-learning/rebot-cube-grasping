@@ -33,6 +33,22 @@ def main():
                 cases = [visits for visits in by_case.values() if len(visits) == count]
                 print(count, len(cases), count * len(cases), sum(map(sum, cases)))
     grid = episodes("grid400")
+    # Compare equal-sized ends of the y axis at each of the 20 logged x levels.
+    x_levels = sorted({float(row["case_x"]) for row in grid})
+    y_levels = sorted({float(row["case_y"]) for row in grid})
+    assert len(x_levels) == len(y_levels) == 20
+    assert len({(row["case_x"], row["case_y"]) for row in grid}) == len(grid) == 400
+    differences = []
+    for x in x_levels:
+        at_x = [row for row in grid if float(row["case_x"]) == x]
+        counts = [
+            sum(int(row["rsr_old"]) for row in at_x if float(row["case_y"]) in band)
+            for band in (y_levels[:5], y_levels[-5:])
+        ]
+        differences.append(counts[0] - counts[1])
+    print(f"Low-y band led high-y band at {sum(d > 0 for d in differences)}/{len(x_levels)} x levels")
+    print(f"Extra geometric reaches per five placements: {min(differences)} to {max(differences)}")
+
     for coordinate in ("case_x", "case_y"):
         levels = sorted({float(row[coordinate]) for row in grid})
         assert len(levels) == 20
