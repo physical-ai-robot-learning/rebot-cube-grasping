@@ -17,6 +17,20 @@ An early stop at 7 cm could have hidden a later grasp. I therefore tested the sa
 
 I checked whether the grid result could be explained by sampling different x coordinates. At each of the 20 x values, there were more geometric reaches in the five lowest y placements than in the five highest, by two to five reaches. Yaw and wrist initialization also varied. [Public grid rows](results/project2/reeval/grid400/episodes.csv) · [Reproduce the comparison](report/reproduce_tables.py)
 
+### Did disabling the distance stop help on familiar placements?
+
+**20 December 2026 · Matched simulation records.** I joined all 86 starting conditions across two protocols by case, seed, cube position, yaw and initial wrist setting. The benchmark revisited some placements. I grouped them by how often the 7 cm criterion was met, then checked the corresponding extended episode with the distance stop disabled.
+
+| Geometric reach in benchmark | Placements | Reaches / visits | Extended handovers | Extended grasp triggers |
+|---|---:|---:|---:|---:|
+| Every recorded visit | 68 | 137/137 | 68/68 | 0/68 |
+| Some visits | 4 | 4/8 | 4/4 | 0/4 |
+| No visit | 14 | 0/15 | 12/14 | 0/14 |
+
+All 68 placements in the first row progressed from search to approach in the extended run. None triggered closure. This narrows the next measurement to the approach phase. Geometric reach was unmeasured in the extended protocol, so I cannot tell whether the arm stopped reaching the cube or reached it without satisfying the visual and height conditions. The next replay should log distance, both image tests and height on the same control ticks.
+
+Run `python3 report/match_placements.py` from the repository root. [Join and validation](report/match_placements.py) · [160 benchmark episodes](results/project2/reeval/bench86/episodes.csv) · [86 extended episodes](results/project2/reeval/staged_e2e/episodes.csv)
+
 ## Reading guide
 
 [Status at a glance](#status-at-a-glance) · [Method notes](#method-notes) · [Results](#results) · [Limitations (what this repository does NOT show)](#limitations-what-this-repository-does-not-show) · [Overview and history](#overview-and-history)
